@@ -1,0 +1,331 @@
+object MainForm: TMainForm
+  Left = 1025
+  Height = 809
+  Top = 60
+  Width = 878
+  Caption = 'Учёт учебной нагрузки преподавателей'
+  ClientHeight = 809
+  ClientWidth = 878
+  DesignTimePPI = 120
+  LCLVersion = '2.2.4.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 168
+    Top = 0
+    Width = 878
+    Align = alTop
+    ClientHeight = 168
+    ClientWidth = 878
+    TabOrder = 0
+    object lblHeaderTitle: TLabel
+      Left = 40
+      Height = 67
+      Top = 24
+      Width = 431
+      Caption = 'Учебное заведение'
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -40
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblInstitution: TLabel
+      Left = 500
+      Height = 64
+      Top = 27
+      Width = 230
+      AutoSize = False
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -40
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnCreate: TButton
+      Left = 216
+      Height = 31
+      Top = 109
+      Width = 94
+      Caption = 'Создать'
+      OnClick = btnCreateClick
+      TabOrder = 0
+    end
+    object edInstitution: TEdit
+      Left = 64
+      Height = 28
+      Top = 112
+      Width = 100
+      TabOrder = 1
+    end
+  end
+  object pnlLeft: TPanel
+    Left = 0
+    Height = 641
+    Top = 168
+    Width = 408
+    Align = alLeft
+    ClientHeight = 641
+    ClientWidth = 408
+    TabOrder = 1
+    object lblKafedraPrompt: TLabel
+      Left = 56
+      Height = 31
+      Top = 40
+      Width = 287
+      Caption = 'Введите название кафедры'
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -20
+      ParentColor = False
+      ParentFont = False
+    end
+    object edKafedra: TEdit
+      Left = 144
+      Height = 28
+      Top = 96
+      Width = 100
+      TabOrder = 0
+    end
+    object btnAddKafedra: TButton
+      Left = 48
+      Height = 31
+      Top = 152
+      Width = 94
+      Caption = 'Добавить'
+      OnClick = btnAddKafedraClick
+      TabOrder = 1
+    end
+    object btnDeleteKafedra: TButton
+      Left = 240
+      Height = 31
+      Top = 152
+      Width = 94
+      Caption = 'Удалить'
+      OnClick = btnDeleteKafedraClick
+      TabOrder = 2
+    end
+    object lblTeacherPrompt: TLabel
+      Left = 32
+      Height = 31
+      Top = 296
+      Width = 335
+      Caption = 'Введите данные преподавателя'
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -20
+      ParentColor = False
+      ParentFont = False
+    end
+    object edFam: TEdit
+      Left = 16
+      Height = 28
+      Top = 354
+      Width = 100
+      TabOrder = 3
+    end
+    object edPost: TEdit
+      Left = 144
+      Height = 28
+      Top = 354
+      Width = 100
+      TabOrder = 4
+    end
+    object edWorktime: TEdit
+      Left = 280
+      Height = 28
+      Top = 354
+      Width = 100
+      TabOrder = 5
+    end
+    object lblFam: TLabel
+      Left = 32
+      Height = 20
+      Top = 384
+      Width = 64
+      Caption = 'Фамилия'
+      ParentColor = False
+    end
+    object lblPost: TLabel
+      Left = 152
+      Height = 20
+      Top = 384
+      Width = 77
+      Caption = 'Должность'
+      ParentColor = False
+    end
+    object lblWorktime: TLabel
+      Left = 270
+      Height = 20
+      Top = 384
+      Width = 124
+      Caption = 'Учебная нагрузка'
+      ParentColor = False
+    end
+    object btnAddTeacher: TButton
+      Left = 32
+      Height = 31
+      Top = 424
+      Width = 94
+      Caption = 'Добавить'
+      OnClick = btnAddTeacherClick
+      TabOrder = 6
+    end
+    object btnDeleteTeacher: TButton
+      Left = 264
+      Height = 31
+      Top = 424
+      Width = 94
+      Caption = 'Удалить'
+      OnClick = btnDeleteTeacherClick
+      TabOrder = 7
+    end
+    object lblQueueNote: TLabel
+      Left = 232
+      Height = 40
+      Top = 464
+      Width = 162
+      Caption = '(Удаление происходит '#13#10'по принципу очереди)'
+      ParentColor = False
+    end
+    object lblShowPrompt: TLabel
+      Left = 16
+      Height = 20
+      Top = 528
+      Width = 191
+      Caption = 'Введите название кафедры'
+      ParentColor = False
+    end
+    object edShowKafedra: TEdit
+      Left = 56
+      Height = 28
+      Top = 560
+      Width = 100
+      TabOrder = 8
+    end
+    object btnShowKafedra: TButton
+      Left = 249
+      Height = 31
+      Top = 557
+      Width = 94
+      Caption = 'Показать'
+      OnClick = btnShowKafedraClick
+      TabOrder = 9
+    end
+  end
+  object pnlRight: TPanel
+    Left = 408
+    Height = 641
+    Top = 168
+    Width = 470
+    Align = alRight
+    ClientHeight = 641
+    ClientWidth = 470
+    TabOrder = 2
+    object gridKafedras: TStringGrid
+      Left = 56
+      Height = 144
+      Top = 60
+      Width = 240
+      ColCount = 2
+      FixedCols = 0
+      TabOrder = 0
+      ColWidths = (
+        80
+        149
+      )
+      Cells = (
+        2
+        0
+        0
+        'Номер'
+        1
+        0
+        'Название кафедры'
+      )
+    end
+    object gridTeachers: TStringGrid
+      Left = 32
+      Height = 144
+      Top = 300
+      Width = 392
+      ColCount = 4
+      FixedCols = 0
+      TabOrder = 1
+      ColWidths = (
+        80
+        80
+        90
+        135
+      )
+      Cells = (
+        4
+        0
+        0
+        'Номер'
+        1
+        0
+        'Фамилия'
+        2
+        0
+        'Должность'
+        3
+        0
+        'Учебная нагрузка'
+      )
+    end
+    object lblSumTitle: TLabel
+      Left = 32
+      Height = 20
+      Top = 490
+      Width = 170
+      Caption = 'Суммарная нагрузка кафедры'
+      ParentColor = False
+    end
+    object lblSum: TLabel
+      Left = 48
+      Height = 36
+      Top = 520
+      Width = 120
+      AutoSize = False
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -23
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblAvgTitle: TLabel
+      Left = 216
+      Height = 20
+      Top = 490
+      Width = 190
+      Caption = 'Средняя нагрузка по заведению'
+      ParentColor = False
+    end
+    object lblAvg: TLabel
+      Left = 232
+      Height = 36
+      Top = 520
+      Width = 120
+      AutoSize = False
+      Font.CharSet = RUSSIAN_CHARSET
+      Font.Height = -23
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnSave: TButton
+      Left = 32
+      Height = 31
+      Top = 590
+      Width = 170
+      Caption = 'Сохранить в файл'
+      OnClick = btnSaveClick
+      TabOrder = 2
+    end
+    object btnLoad: TButton
+      Left = 220
+      Height = 31
+      Top = 590
+      Width = 170
+      Caption = 'Загрузить из файла'
+      OnClick = btnLoadClick
+      TabOrder = 3
+    end
+  end
+end

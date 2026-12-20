@@ -1,0 +1,17 @@
+# Сборка Lazarus / Free Pascal
+lib/
+backup/
+build/
+*.exe
+*.o
+*.ppu
+*.or
+*.compiled
+*.a
+
+# Сессия IDE
+*.lps
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
